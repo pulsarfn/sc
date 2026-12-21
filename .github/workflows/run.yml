@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install cloudscraper==1.2.71 curl_cffi==0.13.0 beautifulsoup4==4.13.4
+      - run: pip install cloudscraper==1.2.71 curl_cffi==0.13.0 beautifulsoup4==4.13.4 seleniumbase==4.59.2
 
       - env:
           SCRAPER_CODE: ${{ secrets.SCRAPER_CODE }}
@@ -31,7 +31,7 @@ jobs:
             exit 1
           fi
           echo "Caracteres del secret: ${#SCRAPER_CODE}"
-          printf '%s\n' "$SCRAPER_CODE" | python -u -
+          printf '%s\n' "$SCRAPER_CODE" | xvfb-run -a python -u -
 
       - run: |
           git config user.name "github-actions[bot]"
