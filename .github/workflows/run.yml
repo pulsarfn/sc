@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install cloudscraper==1.2.71 curl_cffi==0.13.0 beautifulsoup4==4.13.4 seleniumbase==4.59.2
+      - run: pip install cloudscraper==1.2.71 curl_cffi==0.13.0 beautifulsoup4==4.15.0 seleniumbase==4.59.2
 
       - env:
           SCRAPER_CODE: ${{ secrets.SCRAPER_CODE }}
