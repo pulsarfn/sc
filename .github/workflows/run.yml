@@ -30,7 +30,8 @@ jobs:
             echo "Falta el secret SCRAPER_CODE"
             exit 1
           fi
-          printf '%s\n' "$SCRAPER_CODE" | python -
+          echo "Caracteres del secret: ${#SCRAPER_CODE}"
+          printf '%s\n' "$SCRAPER_CODE" | python -u -
 
       - run: |
           git config user.name "github-actions[bot]"
